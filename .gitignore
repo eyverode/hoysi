@@ -1,0 +1,15 @@
+__pycache__/
+node_modules/
+checkout-*.json
+hoysi-*.json
+# Fotos de tiendas: son de sus dueños. Se publican con la app, no con el código.
+app/catalogo/fotos/
+ventas.csv
+.firebase/
+*-debug.log
+_site/
+.wrangler/
+marca/video/mudo-*.mp4
+marca/video/silent-*.mp4
+*.tramos/
+marca/video/salida/

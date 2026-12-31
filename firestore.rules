@@ -1,0 +1,120 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{base}/documents {
+    // Todo lo que no está aquí queda cerrado.
+    // nid = uid del dueño o uid + '_' + 4: el dueño sale del id. Supuesto: los uid de Firebase (Google) son alfanuméricos, sin '_'.
+    function esDuenoDe(nid) {
+      return request.auth != null && nid is string && nid.matches('[A-Za-z0-9]+(_[a-z0-9]{4})?') && nid.split('_')[0] == request.auth.uid;
+    }
+    match /negocios/{nid} {
+      function esDueno() { return esDuenoDe(nid); }
+      function miembroDe(uid) { return /databases/$(base)/documents/negocios/$(nid)/miembros/$(uid); }
+      // Quitar el documento del miembro corta el acceso al instante.
+      function esMiembro() { return request.auth != null && exists(miembroDe(request.auth.uid)); }
+      function entra() { return esDueno() || esMiembro(); }
+      function invitacion(codigo) { return /databases/$(base)/documents/negocios/$(nid)/invitaciones/$(codigo); }
+      function letraDe(letra) { return /databases/$(base)/documents/negocios/$(nid)/letras/$(letra); }
+      function tiendaValida() {
+        return request.resource.data.keys().hasOnly(['v', 'datos'])
+          && request.resource.data.v in [1, 2]
+          // Nunca hacia atrás: la app 1.1.1 escribe v 1 y borraría el índice de los meses.
+          && (resource == null || request.resource.data.v >= resource.data.v)
+          && request.resource.data.datos is bytes;
+      }
+
+      allow get: if entra();
+      allow delete: if esDueno();
+      allow create: if esDueno() && tiendaValida();
+      allow update: if entra() && tiendaValida();
+
+      // Meses cerrados: ventas, abonos, compras y pagos.
+      match /meses/{mes} {
+        allow read: if entra();
+        allow delete: if esDueno();
+        allow create, update: if entra()
+          && mes.matches('[0-9]{4}-[0-9]{2}')
+          && request.resource.data.keys().hasOnly(['v', 'datos'])
+          && request.resource.data.v == 1
+          && request.resource.data.datos is bytes;
+      }
+      // Hasta la 1.3.0 las transferencias de hoy pasaban por aquí; ahora las entrega la portería (nube/acceso).
+      match /avisos/hoy {
+        allow delete: if esDueno();
+      }
+      match /miembros/{uid} {
+        allow get: if esDueno() || (request.auth != null && request.auth.uid == uid);
+        allow list, delete: if esDueno();
+        // Solo en el mismo commit que gasta la invitación y aparta su letra.
+        allow create: if request.auth != null && request.auth.uid == uid && !esDueno()
+          && request.resource.data.keys().hasOnly(['nombre', 'correo', 'equipo', 'desde', 'codigo'])
+          && request.resource.data.codigo is string && request.resource.data.codigo.matches('[A-Z0-9]{20}')
+          && exists(invitacion(request.resource.data.codigo))
+          && !existsAfter(invitacion(request.resource.data.codigo))
+          && get(invitacion(request.resource.data.codigo)).data.vence > request.time
+          && request.resource.data.nombre == get(invitacion(request.resource.data.codigo)).data.persona
+          && request.resource.data.correo == request.auth.token.get('email', '')
+          && request.resource.data.desde == request.time
+          && request.resource.data.equipo is string && request.resource.data.equipo.matches('[B-Z]')
+          && getAfter(letraDe(request.resource.data.equipo)).data.uid == request.auth.uid;
+      }
+      // Un solo uso y 24 h. Nadie más que el dueño las puede ver.
+      match /invitaciones/{codigo} {
+        allow get, list: if esDueno();
+        allow create: if esDueno() && codigo.matches('[A-Z0-9]{20}')
+          && request.resource.data.keys().hasOnly(['vence', 'persona'])
+          && request.resource.data.vence is timestamp
+          && request.resource.data.vence > request.time
+          && request.resource.data.vence < request.time + duration.value(25, 'h')
+          && request.resource.data.persona is string && request.resource.data.persona.size() >= 1 && request.resource.data.persona.size() <= 40;
+        // La borra quien la está usando para hacerse miembro, en ese mismo commit.
+        allow delete: if esDueno() || (request.auth != null
+          && !exists(miembroDe(request.auth.uid))
+          && getAfter(miembroDe(request.auth.uid)).data.codigo == codigo);
+      }
+      // Letra de cada equipo para numerar sus ventas. El id del documento es la letra: dos equipos no pueden crear la misma.
+      match /letras/{letra} {
+        allow get: if esDueno() || (request.auth != null && resource.data.uid == request.auth.uid);
+        allow list, delete: if esDueno();
+        allow create: if request.auth != null && letra.matches('[B-Z]')
+          && request.resource.data.keys().hasOnly(['uid', 'aparato'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.aparato is string && request.resource.data.aparato.size() <= 40
+          && (esDueno() || existsAfter(miembroDe(request.auth.uid)));
+      }
+    }
+    // Índice para escribir el código a mano y ver a qué tienda invitan. Quien tiene el código (99 bits) lo lee; nadie los lista.
+    match /codigos/{codigo} {
+      function suInvitacion(nid) { return /databases/$(base)/documents/negocios/$(nid)/invitaciones/$(codigo); }
+      allow get: if true;
+      allow create: if esDuenoDe(request.resource.data.nid) && codigo.matches('[A-Z0-9]{20}')
+        && request.resource.data.keys().hasOnly(['nid', 'vence', 'tienda', 'persona'])
+        && request.resource.data.tienda is string && request.resource.data.tienda.size() <= 80
+        && request.resource.data.persona == getAfter(suInvitacion(request.resource.data.nid)).data.persona
+        && request.resource.data.vence == getAfter(suInvitacion(request.resource.data.nid)).data.vence;
+      // Sin invitación detrás no vale nada: se puede quitar.
+      allow delete: if request.auth != null && (esDuenoDe(resource.data.nid) || !existsAfter(suInvitacion(resource.data.nid)));
+    }
+    // Índice de los negocios a los que entra cada cuenta. Es cómodo, no da permisos.
+    match /cuentas/{uid} {
+      allow get, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['datos'])
+        && request.resource.data.datos is string && request.resource.data.datos.size() < 20000;
+    }
+    // Productos que registran las tiendas: los ve cualquiera con cuenta; cada quien cambia solo los suyos.
+    match /catalogo/{id} {
+      allow get: if request.auth != null;
+      allow list: if request.auth != null && request.query.limit <= 20;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['codigo', 'nombre', 'foto', 'quien', 'uid'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.codigo is string && request.resource.data.codigo.matches('[0-9]{8,14}')
+        && id == request.resource.data.codigo + '_' + request.auth.uid
+        && request.resource.data.nombre is string && request.resource.data.nombre.size() >= 2 && request.resource.data.nombre.size() <= 80
+        && request.resource.data.quien is string && request.resource.data.quien.size() >= 1 && request.resource.data.quien.size() <= 40
+        && request.resource.data.foto is string && request.resource.data.foto.size() < 30000
+        && request.resource.data.foto.matches('(data:image/jpeg;base64,[A-Za-z0-9+/=]+)?');
+    }
+  }
+}

@@ -1,0 +1,105 @@
+<!doctype html><meta charset="utf-8"><title>Hoysí</title>
+<style>@font-face{font-family:Dela;src:url(dela-gothic-one.woff2)}@font-face{font-family:Atk;src:url(atkinson.woff2);font-weight:200 800}html,body{margin:0;background:#1b2cff}canvas{display:block;width:1920px;height:1080px}</style>
+<canvas width="1920" height="1080"></canvas>
+<script>
+// Hoysí, 36 beats of a cumbia at 84 bpm (25.7 s), and it closes on the frame it opened with. Everything is drawn from t: render(t).
+// Who: the sign in every corner shop, "no credit today, tomorrow yes". The cost: the slips that pile up over it. The turn: the band comes in and
+// the middle of the sign is crossed out; what is left is the name. Then its í is the vessel where a debt is paid, and the door to each scene.
+const W=1920,H=1080,BT=60/84,B=n=>n*BT,DUR=window.DUR=B(36),BLUE='#1b2cff',LILAC='#d3d8ff',NIGHT='#070b3d',MIST='#eceeff',c=document.querySelector('canvas'),g=c.getContext('2d');
+const cl=x=>Math.max(0,Math.min(1,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,ease=x=>x*x*(3-2*x),mix=(a,b,k)=>a+(b-a)*k,zoom=(a,b,k)=>Math.exp(mix(Math.log(a),Math.log(b),k)),pop=x=>x<=0?0:x>=1?1:1+2.2*(x-1)**3+1.2*(x-1)**2;
+const hexmix=(a,b,k)=>`color-mix(in srgb,${b} ${cl(k)*100}%,${a})`,cap={},load=n=>new Promise((r,x)=>{const i=cap[n]=new Image;i.onload=r;i.onerror=x;i.src=`pantallas/${n}-hoja.webp`});
+window.listo=(async()=>{await Promise.all([...['cobrar-no','cobrar-llego','cuadra'].map(load),document.fonts.load('400 100px Dela','Hoysí$'),document.fonts.load('700 60px Atk','ñ')]);if(!document.fonts.check('400 100px Dela'))throw Error('font');measure()})();
+const F=(size,f='Dela',w=400,ls=f==='Dela'?-.055:-.03)=>{g.font=`${w} ${size}px ${f}`;g.letterSpacing=ls*size+'px'};
+const T=(s,x,y,size,col,f='Dela',w=400,a=1,al='left')=>{if(a<=0)return;g.save();g.globalAlpha*=a;F(size,f,w);g.fillStyle=col;g.textAlign=al;g.fillText(s,x,y);g.restore()};
+const rise=(s,x,y,size,col,t,a,b,f='Dela',w=400)=>{const i=out(u(t,a,a+.5)),o=io(u(t,b-.28,b));if(i<=0||o>=1)return;g.save();g.beginPath();g.rect(x-size*.1,y-size*.92,W*1.2,size*1.22);g.clip();T(s,x,y+size*1.24*(1-i)-size*1.24*o,size,col,f,w);g.restore()};
+const fill=k=>{g.fillStyle=k;g.fillRect(0,0,W,H)},pesos=n=>'$'+String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.');
+
+// ---- the letter í, from marca/simbolo.svg: a stem that fills and an accent that is its lid
+const STEM=new Path2D('M35.02 96Q35.9 75.74 35.9 62.52Q35.9 46.79 34.9 27.28H65.1Q64.1 46.04 64.1 62.52Q64.1 76.37 64.98 96Z'),TILDE=new Path2D('M54.03 23.51H38.04L41.06 4H64.35Z');
+function letter(x,base,h,{level=1,lid=0,col='#fff'}={}){ // x: left edge, base: baseline, h: height
+  const s=h/92;g.save();g.translate(x-34.9*s,base-96*s);g.scale(s,s);g.fillStyle=col;if(level<1){g.save();g.globalAlpha*=.3;g.fill(STEM);g.restore()}
+  if(level>0){g.save();g.beginPath();g.rect(0,96-68.8*level,120,80);g.clip();g.fill(STEM);g.restore()}
+  g.save();g.translate(41,23.5);g.rotate(-lid*.62);g.translate(-41,-23.5-lid*7);g.fill(TILDE);g.restore();g.restore()}
+
+// ---- the sign (k=0) and the name (k=1)
+const X0=84,S0=292,S1=566,M={};
+function measure(){for(const s of ['Hoy','no fío,','mañana','s','Hoy ','mañana ']){F(100);M[s]=g.measureText(s).width/100}}
+const IW=.24,IH=.731,GAP=.02;
+function sign(t,k,{cut=0,gone=0,level=1,shift=0,lid=0,noí=false}={}){
+  const y1=mix(610,800,k),y2=mix(930,800,k),s=zoom(S0,S1,k),xs=mix(X0+M['mañana ']*S0,X0+M.Hoy*S1,k);
+  T('Hoy',X0-shift,y1,s,'#fff');T('s',xs-shift,y2,s,'#fff');if(!noí)letter(xs+(M.s+GAP)*s-0,y2,IH*s,{level,lid});
+  if(gone<1){const a=1-.55*cut;[['no fío,',X0+M['Hoy ']*S0,610],['mañana',X0,930]].forEach(([w,x,y],i)=>{const q=io(cl(gone*1.25-i*.25));if(q>.9)return;g.save();g.translate(x+M[w]*S0*.33*q,y-S0*.3);g.scale(1,1-q);T(w,0,S0*.3,S0,'#fff','Dela',400,a);
+    const z=out(cl(cut*1.9-i*.9));if(z>0){g.fillStyle='#fff';g.save();g.translate(-14,-S0*.02+(i?8:0));g.rotate(-.018);g.fillRect(0,-15,(M[w]*S0+20)*z,30);g.restore()}g.restore()})}
+  return{x:xs+(M.s+GAP)*s,base:y2,h:IH*s}}
+
+// ---- the slips of what people owe
+const SLIPS=[['Don Julio',10400,1230,470,-.05,1],['Profe Nidia',13000,190,860,.045,2],['Taller Gómez',7400,860,560,.03,2.5],['Doña Marta',40200,1180,850,-.035,3],['Rosa, la del 3',8700,150,520,-.06,3.33],['Don Chucho',21500,660,900,.06,3.66],['La vecina',5200,1440,650,.05,4],['Doña Rosa',38000,560,690,-.03,4.4]];
+function slips(t){for(const[i,[n,v,x,y,r,b]]of SLIPS.entries()){const a=B(b),k=u(t,a-.16,a);if(k<=0)continue;const d=Math.max(0,t-B(5)-.03*i),press=1-.05*Math.sin(3.14*u(t,a,a+.16));g.save();g.globalAlpha=cl(k*3);
+  g.translate(x+215+d*(i%2?260:-220),y+d*d*2600-d*420);g.rotate(r+d*(i%2?1.6:-1.9));const s=mix(1.7,1,k**2)*press*(i===7?1.18:1);g.scale(s,s);g.fillStyle=LILAC;g.beginPath();g.roundRect(-225,-88,450,176,16);g.fill();T(n,-196,-24,42,NIGHT,'Atk',700);T(pesos(v),-196,56,74,NIGHT);g.restore()}}
+
+function opening(t){ // 0 to 9: the sign, the slips, the turn
+  fill(BLUE);const cut=u(t,B(5),B(5)+.34),gone=u(t,B(5.65),B(6.5)),k=io(u(t,B(5.75),B(7))),hit=.012*Math.sin(3.14*u(t,B(5),B(5)+.2)),z=1+.03*ease(u(t,0,B(5)))*(1-k)+hit+.02*u(t,B(7),B(9));
+  g.save();g.translate(X0,H*.62);g.scale(z,z);g.translate(-X0,-H*.62);const p=sign(t,k,{cut,gone});g.restore();slips(t);
+  if(t<B(2.6))T('The sign says: no credit today.',X0+6,170-100*io(u(t,B(2.3),B(2.6))),78,'#fff','Atk',700,1-u(t,B(2.35),B(2.55)));
+  rise('The notebook says otherwise.',X0+6,170,78,'#fff',t,B(2.6),B(5.3),'Atk',700);rise('The till for shops that do give credit.',X0+6,170,78,'#fff',t,B(7),B(9.1),'Atk',700)}
+
+// ---- Doña Rosa pays: the í fills up
+const PAY=[[11,10000],[12,10000],[13,18000]],VX=1500,VB=1000,VH=900;
+const owed=t=>{let v=38000*out(u(t,B(9.5),B(10.4)));PAY.forEach(([b,p])=>v-=p*out(u(t,B(b)+.02,B(b)+.34)));return Math.max(0,Math.round(v/100)*100)};
+function vessel(t){ // 9 to 16
+  fill(BLUE);const k=io(u(t,B(9),B(10))),s=1.02,L={x:X0+(M.Hoy+M.s+GAP)*S1,base:800,h:IH*S1};
+  if(k<1){g.save();g.translate(X0,H*.62);g.scale(s,s);g.translate(-X0,-H*.62);sign(t,1,{shift:1900*k**1.4,noí:true,gone:1});g.restore()}
+  const lx=X0+(L.x-X0)*s,lb=H*.62+(L.base-H*.62)*s,h=mix(L.h*s,VH,k),x=mix(lx,VX,k),base=mix(lb,VB,k);
+  let level=1-io(u(t,B(9.4),B(10.4))),lid=0;PAY.forEach(([b,p])=>{level+=p/38000*pop(u(t,B(b),B(b)+.42));lid+=Math.sin(3.14*u(t,B(b)-.3,B(b)+.12))*.9});level=cl(level);
+  const joy=Math.sin(3.14*u(t,B(13)+.3,B(13)+.75));lid+=joy*.55;
+  PAY.forEach(([b,p],i)=>{const q=u(t,B(b)-.42,B(b)+.05);if(q<=0||q>=1)return;const mouth=VB-VH*(68.8/92);g.save();g.beginPath();g.rect(0,-400,W,mouth+400);g.clip();g.translate(mix(VX+470,VX+147,out(q)),mix(-160,mouth+190,q*q));g.rotate(mix(.9,1.571,out(q)));g.fillStyle=LILAC;g.beginPath();g.roundRect(-150,-78,300,156,14);g.fill();T(pesos(p),0,20,54,NIGHT,'Dela',400,1,'center');g.restore()});
+  const near=1+.05*u(t,B(13)+.4,B(15));const nx=x-h*.16*(near-1),ny=base-joy*26+h*.4*(near-1);if(t<B(15))letter(nx,ny,h*near,{level,lid});
+  const done=t>=B(13)+.36;if(!done){rise('Doña Rosa owes',110,440,88,'#fff',t,B(9.6),99,'Atk',700);const v=owed(t),bump=1-.045*Math.sin(3.14*Math.max(...PAY.map(([b])=>u(t,B(b),B(b)+.24)%1)));g.save();g.beginPath();g.rect(60,460,1420,280);g.clip();g.translate(100,690);g.scale(bump,bump);T(pesos(v),0,(1-out(u(t,B(9.7),B(10.2))))*300,246,'#fff');g.restore()}
+  else{g.save();const pz=1+.05*u(t,B(13)+.4,B(15.4));g.translate(-(pz-1)*300,0);g.translate(110,560);g.scale(pz,pz);g.translate(-110,-560);rise('Doña Rosa is',110,440,88,'#fff',t,0,99,'Atk',700);rise('all paid up',100,680,212,'#fff',t,B(13)+.36,99);g.restore()}
+  const f=u(t,B(15),B(16));if(f>0){g.save();const nh=h*near,e=zoom(1,15,f**1.25),cx=nx+nh*.164,cy=ny-nh*.36;g.translate(mix(cx,W/2,ease(f)),mix(cy,H/2,ease(f)));g.scale(e,e);g.translate(-cx,-cy);letter(nx,ny,nh,{col:hexmix('#fff',MIST,(f-.35)*2)});g.restore()}}
+
+// ---- a screenshot proves nothing
+const SC=.76,SX=960,SW=1170*SC,NO=[48,1417,1074,186],YES=[48,952,1074,311],TOP={no:640-1510*SC,yes:560-1108*SC};
+function sheet(n,y,a=1){const h=cap[n].height*SC;g.save();g.globalAlpha=a;g.fillStyle='#fff';g.beginPath();g.roundRect(SX,y,SW,h,[44,44,0,0]);g.fill();g.clip();g.imageSmoothingQuality='high';g.drawImage(cap[n],SX,y,SW,h);g.restore()}
+const block=([x,y,w,h],top)=>[SX+x*SC,top+y*SC,w*SC,h*SC];
+function transfer(t){ // 16 to 23
+  fill(MIST);const a=out(u(t,B(16)-.1,B(16)+.5)),back=io(u(t,B(18)-.3,B(18)+.35)),drift=(t-B(16))*6;
+  g.save();const fall=u(t,B(20),B(20)+.7);if(fall<1){g.translate(mix(1430,1240,back)-fall*260,mix(1500,560,a)-drift+fall*fall*1500);g.rotate(-fall*.5);g.rotate(mix(.09,-.13,back));g.scale(mix(1,.86,back),mix(1,.86,back));g.fillStyle=NIGHT;g.beginPath();g.roundRect(-290,-440,580,880,60);g.fill();g.fillStyle='#fff';g.beginPath();g.roundRect(-268,-418,536,836,42);g.fill();
+  g.fillStyle=NIGHT;g.beginPath();g.arc(0,-210,84,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=18;g.lineCap='round';g.lineJoin='round';const ck=u(t,B(16.6),B(16.6)+.25);g.beginPath();g.moveTo(-36,-208);g.lineTo(-36+26*cl(ck*2.5),-208+28*cl(ck*2.5));if(ck>.4)g.lineTo(-10+50*(ck-.4)/.6,-180-56*(ck-.4)/.6);g.stroke();
+  T('Transfer sent',0,-40,50,NIGHT,'Atk',700,1,'center');T('$18.700',0,80,104,NIGHT,'Dela',400,1,'center');T('Receipt No. 4821',0,170,40,'#474d86','Atk',500,1,'center');g.fillStyle=LILAC;g.fillRect(-200,230,400,5);T('screenshot.jpg',0,310,40,'#474d86','Atk',500,1,'center')}g.restore();
+  rise('“I already',110,480,132,NIGHT,t,B(16),B(18));rise('sent it.”',110,626,132,NIGHT,t,B(16)+.09,B(18)+.04);
+  if(t>B(18)-.32){const up=out(u(t,B(18)-.3,B(18)+.3)),sw=u(t,B(20)-.14,B(20)),yes=t>=B(20);
+    if(!yes)sheet('cobrar-no',mix(1100,TOP.no,up)-sw*sw*160-(t-B(18))*8);else sheet('cobrar-llego',TOP.yes+170*(1-out(u(t,B(20),B(20)+.4)))-(t-B(20))*22);
+    if(!yes&&t>B(18.5)){const[x,y,w,h]=block(NO,TOP.no-sw*sw*160-(t-B(18))*8),p=Math.sin(3.14*u(t,B(18.5),B(18.5)+.35))*10;g.strokeStyle=NIGHT;g.lineWidth=8;g.setLineDash([26,16]);g.lineDashOffset=-t*46;g.beginPath();g.roundRect(x-p-4,y-p-4,w+2*p+8,h+2*p+8,20);g.stroke();g.setLineDash([])}}
+  rise('Has it',110,440,132,NIGHT,t,B(18)+.05,B(20));rise('arrived?',110,586,132,NIGHT,t,B(18)+.13,B(20)+.03);rise('Not yet. Don’t hand it over.',116,700,62,'#474d86',t,B(18.6),B(20),'Atk',600);
+  rise('Now',110,440,150,NIGHT,t,B(20)+.03,99);rise('it has.',110,604,150,NIGHT,t,B(20)+.11,99);rise('The bank’s alert, not a picture.',116,716,58,'#474d86',t,B(20.4),99,'Atk',600);
+  if(t>=B(20)){const y0=TOP.yes+170*(1-out(u(t,B(20),B(20)+.4)))-(t-B(20))*22,[x,y,w,h]=block(YES,y0),p=Math.sin(3.14*u(t,B(20),B(20)+.36))*14,f=io(u(t,B(22),B(22.9)));
+    if(p>0){g.strokeStyle=BLUE;g.lineWidth=p*.8;g.beginPath();g.roundRect(x-p,y-p,w+2*p,h+2*p,26+p);g.stroke()}
+    if(f>0){g.fillStyle=LILAC;g.beginPath();g.roundRect(mix(x,-40,f),mix(y,-40,f),mix(w,W+80,f),mix(h,H+80,f),mix(24,0,f));g.fill()}}}
+
+// ---- which notes to hand back
+const CASH=[['20.000',0,460,24],['10.000',490,460,24.5],['1.000',980,400,25],['200',1410,180,25.33],['100',1612,150,25.66]];
+function change(t){ // 23 to 27.5
+  fill(LILAC);const bye=u(t,B(26.7),B(27.5));rise('Change from $50.000',110,166,78,NIGHT,t,B(22.8),B(26.9),'Atk',700);
+  const v=31300*out(u(t,B(23),B(23.9)));g.save();g.beginPath();g.rect(60,200,1800,330);g.clip();T(pesos(Math.round(v/100)*100),98,470-360*io(cl(bye*1.4)),330,NIGHT);g.restore();
+  CASH.forEach(([s,x,w,b],i)=>{const a=B(b),k=u(t,a-.2,a);if(k<=0)return;const coin=i>2,q=cl(bye*1.6-i*.12);g.save();g.translate(110+x+w/2,mix(1300,710,1-(1-k)**2.2)+q*q*760);g.rotate(mix(.5,(i%2?.018:-.022),out(k))+q*(i%2?.5:-.4));const z=1-.05*Math.sin(3.14*u(t,a,a+.18));g.scale(z,z);g.fillStyle=BLUE;g.beginPath();coin?g.arc(0,0,w/2,0,7):g.roundRect(-w/2,-115,w,230,20);g.fill();
+    if(!coin){g.strokeStyle='#ffffff66';g.lineWidth=5;g.beginPath();g.roundRect(-w/2+18,-97,w-36,194,10);g.stroke()}T(s,-(coin?4:3),coin?w*.13:30,coin?w*.36:86,'#fff','Dela',400,1,'center');g.restore()});
+  rise('It says which notes to hand back.',116,960,66,NIGHT,t,B(24.2),B(26.9),'Atk',600)}
+
+function till(t){ // 27.5 to 30
+  fill(LILAC);const k=out(u(t,B(27.4),B(27.4)+.55)),s=.82,w=1170*s,h=875*s,y=mix(1140,190,k)-(t-B(27.5))*5;g.save();g.fillStyle='#fff';g.beginPath();g.roundRect(880,y,w,h,64);g.fill();g.clip();g.drawImage(cap.cuadra,880,y,w,h);g.restore();
+  rise('The till',110,470,140,NIGHT,t,B(27.5),99);rise('balances.',110,624,140,NIGHT,t,B(27.5)+.09,99);rise('With no internet. For $0 a month.',116,1000,66,NIGHT,t,B(28),99,'Atk',600)}
+
+function render(t){
+  if(t<B(9))opening(t);else if(t<B(16)-.02)vessel(t);else if(t<B(23))transfer(t);else if(t<B(27.4))change(t);else if(t<B(30.4))till(t);
+  // the accent falls, and the name comes back inside it
+  if(t>=B(29)){const d=u(t,B(29),B(29.6)),f=u(t,B(29.6),B(30.4));g.save();if(f<1){const s=zoom(9,190,f**1.6),m=new DOMMatrix().translate(W/2,mix(-160,H/2,d*d)).scale(s).translate(-51.2,-13.75),p=new Path2D;p.addPath(TILDE,m);g.clip(p)}
+    const k=1-io(u(t,B(33.6),B(35))),gone=1-u(t,B(34.1),B(35.1));fill(BLUE);const push=1+.035*Math.sin(3.14*u(t,B(30.2),B(35)));g.translate(X0,H*.62);g.scale(push,push);g.translate(-X0,-H*.62);sign(t,k,{gone,lid:.8*Math.sin(3.14*u(t,B(31),B(31)+.45))});
+    rise('eyver.top/hoysi',X0+6,170,78,'#fff',t,B(30.6),B(33.9),'Atk',700);rise('The sign says: no credit today.',X0+6,170,78,'#fff',t,B(34),1e9,'Atk',700);g.restore()}}
+
+const E=(b,gesto,mas={})=>({name:`${gesto}-${b}`,t:B(b)+(mas.d||0),gesto,...mas});
+window.EVENTS=[...SLIPS.map(([,,x,,,b],i)=>E(b,'golpe',{x:(x+215)/W,tam:.3+.03*i,objeto:'slip',material:'papel'})),E(5,'corte',{x:.5,tam:.6,fuerza:1.2}),E(6.95,'firma',{x:.5,tam:.9,protagonista:true}),
+  E(9.4,'mueve',{x:.7,tam:.5,dura:.6}),...PAY.map(([b],i)=>E(b,'golpe',{x:.84,tam:.35,objeto:'pay',material:'moneda',fuerza:1+i*.1})),E(13,'exito',{x:.84,tam:.5,d:.36}),E(15.2,'mueve',{x:.7,tam:.9,dura:.6}),E(16.6,'clic',{x:.75,tam:.2}),
+  E(18.5,'error',{x:.75,tam:.4}),E(20,'exito',{x:.75,tam:.6}),E(22.3,'mueve',{x:.6,tam:.8,dura:.5}),...CASH.map(([, x,,b],i)=>E(b,'golpe',{x:(x+250)/W,tam:i>2?.12:.3,objeto:i>2?'coin':'note',material:i>2?'moneda':'papel'})),
+  E(27.7,'golpe',{x:.7,tam:.5,material:'madera'}),E(29.6,'golpe',{x:.5,tam:.8}),E(31,'clic',{x:.8,tam:.2}),E(34.9,'golpe',{x:.4,tam:.5,material:'papel'})];
+</script>

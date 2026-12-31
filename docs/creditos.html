@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="ya-dentro.js"></script>
+<link rel="canonical" href="https://eyver.top/hoysi/">
+<title>Hoysí</title>
+<meta name="description" content="Vea si la transferencia llegó sin pedir captura. Venda, fíe y cuadre la caja desde el celular, sin internet y sin mensualidad.">
+<meta property="og:title" content="Hoysí, la caja de la tienda que sí fía">
+<meta property="og:description" content="Vea si la transferencia llegó sin pedir captura. Venda, fíe y cuadre la caja.">
+<meta property="og:image" content="https://hoysipro.web.app/portada/film.webp">
+<meta name="theme-color" content="#1b2cff">
+<link rel="icon" href="icono.svg">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="preload" href="fuentes/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="portada.css">
+<script type="module" src="portada.js"></script>
+<script type="module" src="letrero.js"></script>
+<script src="autoplay.js" data-acento="#d3d8ff" data-icono="#ffffff" data-fondo="#070b3d" defer></script>
+</head>
+<body>
+<div class="frente">
+<header class="tope">
+  <a class="logo" href="./" aria-label="Hoysí"><svg class="la-i" viewBox="34.9 4 30.2 92" aria-hidden="true"><path d="M35.02 96Q35.9 75.74 35.9 62.52Q35.9 46.79 34.9 27.28H65.1Q64.1 46.04 64.1 62.52Q64.1 76.37 64.98 96Z"/><path d="M54.03 23.51H38.04L41.06 4H64.35Z"/></svg></a>
+  <nav><button class="btn redondo" id="sonido" type="button" aria-pressed="true" aria-label="Sonido / Sound"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button><button class="btn redondo" id="idioma" type="button" aria-label="Español / English"><span lang="es">EN</span><span lang="en">ES</span></button><a class="btn" href="https://hoysipro.web.app/entrar"><span lang="es">Entrar</span><span lang="en">Sign in</span></a></nav>
+</header>
+<section class="letrero-grande" id="letrero">
+  <h1 class="solo-voz">Hoysí. <span lang="es">La caja de la tienda que sí fía</span><span lang="en">The till for shops that do give credit</span></h1>
+  <button class="frase" type="button" aria-label="Repetir / Replay"><span class="f-hoy">Hoy</span><span class="f-m">&nbsp;no fío,</span><br class="salto"><span class="f-m f-m2">mañana&nbsp;</span><span class="f-si">s<svg viewBox="34.9 4 30.2 92" preserveAspectRatio="none" aria-hidden="true"><path class="cuenta" d="M35.02 96Q35.9 75.74 35.9 62.52Q35.9 46.79 34.9 27.28H65.1Q64.1 46.04 64.1 62.52Q64.1 76.37 64.98 96Z"/><path class="nivel" d="M35.02 96Q35.9 75.74 35.9 62.52Q35.9 46.79 34.9 27.28H65.1Q64.1 46.04 64.1 62.52Q64.1 76.37 64.98 96Z"/><path class="tilde" d="M54.03 23.51H38.04L41.06 4H64.35Z"/></svg></span></button>
+</section>
+<section class="portada">
+  <div class="texto">
+    <p class="lema"><span lang="es">La caja de la tienda que sí fía.</span><span lang="en">The till for shops that do give credit.</span></p>
+    <p><span lang="es">Anota quién debe, recibe abonos y le dice si la transferencia llegó, sin pedir captura. Además vende, da el vuelto y cuadra la caja, sin internet y sin mensualidad.</span><span lang="en">It keeps track of who owes you, takes part payments and tells you whether the transfer arrived, no screenshot needed. It also sells, works out change and balances the till, offline and with no monthly fee.</span></p>
+    <div class="acciones"><a class="btn p grande crear" href="https://hoysipro.web.app/entrar"><span lang="es">Crear mi tienda</span><span lang="en">Create my shop</span></a><a class="btn grande" href="https://hoysipro.web.app/demo"><span lang="es">Ver la demostración</span><span lang="en">See the demo</span></a></div>
+  </div>
+  <div class="deuda" id="deuda" data-debe="38000">
+    <p aria-live="polite"><span class="quien">Doña Rosa</span> <span class="que"><span lang="es">debe</span><span lang="en">owes</span></span> <b class="num">$38.000</b></p>
+    <div class="acciones"><button class="btn grande" type="button" data-abona="10000"><span lang="es">Abona</span><span lang="en">Pays</span> $10.000</button><button class="btn grande" type="button" data-abona="38000"><span lang="es">Paga todo</span><span lang="en">Pays it all</span></button></div>
+    <small><span lang="es">Pruebe: la í se llena con lo que va pagando.</span><span lang="en">Try it: the í fills up with what she pays.</span></small>
+  </div>
+</section>
+</div>
+<main>
+  <section class="bloque pelicula" id="film">
+    <h2><span lang="es">Veintiséis segundos, un letrero</span><span lang="en">Twenty-six seconds, one sign</span></h2>
+    <div><video data-sonido playsinline preload="none" poster="portada/film.webp" width="1920" height="1080" aria-label="Hoysí film"><source src="portada/film.mp4" type="video/mp4"></video>
+    <p class="cred-video"><span lang="es">En inglés y sin voz. Música: </span><span lang="en">Music: </span><a href="https://incompetech.com/music/royalty-free/" target="_blank" rel="noopener">“No Frills Cumbia”, Kevin MacLeod</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p></div>
+  </section>
+
+  <section class="bloque dos-col">
+    <div class="intro"><h2><span lang="es">La captura se puede inventar. El aviso del banco se comprueba</span><span lang="en">A screenshot can be faked. The bank alert can be checked</span></h2>
+      <p><span lang="es">El cliente transfiere, el banco avisa al correo, el celular suena y usted toca el pago que es. Si no ha llegado, Hoysí lo dice. Y si en ese momento no está mirando el correo, también lo dice.</span><span lang="en">The customer transfers, the bank emails its alert, the phone rings and you tap the matching payment. If it has not arrived, Hoysí says so. And if it is not watching the email at that moment, it says that too.</span></p>
+      <p><span lang="es">Hay que conectar el correo una vez, y su banco tiene que avisar por correo. Si no lo conecta, cobra como siempre. Ante una duda, confirme en la app de su banco.</span><span lang="en">You connect the email once, and your bank has to send alerts by email. If you do not connect it, you charge as usual. When in doubt, check your bank app.</span></p></div>
+    <div class="veredictos">
+      <p class="veredicto llego"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><b><span lang="es">Llegó</span><span lang="en">Arrived</span></b><small><span lang="es">$27.000 de Marta, libre para esta venta</span><span lang="en">$27.000 from Marta, free for this sale</span></small></p>
+      <p class="veredicto todavia"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><b><span lang="es">Todavía no</span><span lang="en">Not yet</span></b><small><span lang="es">No entregue aún</span><span lang="en">Do not hand over yet</span></small></p>
+      <p class="veredicto usado"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg><b><span lang="es">Ya se usó</span><span lang="en">Already used</span></b><small><span lang="es">Ese comprobante pagó otra venta</span><span lang="en">That receipt paid for another sale</span></small></p>
+      <p class="veredicto sin-vigilar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM4 20 20 4"/></svg><b><span lang="es">Sin vigilar</span><span lang="en">Not watching</span></b><small><span lang="es">Así no se puede saber si llegó</span><span lang="en">So there is no telling whether it arrived</span></small></p>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <h2><span lang="es">En el mostrador</span><span lang="en">At the counter</span></h2>
+    <div class="mosaico">
+      <article class="ancha"><div><h3><span lang="es">Venda y dé el vuelto</span><span lang="en">Sell and give change</span></h3><p><span lang="es">Toque el cartel del producto, escanee su código o búsquelo. Toque los billetes que recibe y la app le dice cuáles devolver.</span><span lang="en">Tap the product, scan its barcode or search for it. Tap the notes you were given and the app tells you which ones to hand back.</span></p></div>
+        <picture><source media="(max-width: 899px) and (prefers-color-scheme: dark)" srcset="portada/vender-movil-oscuro.webp"><source media="(max-width: 899px)" srcset="portada/vender-movil.webp"><source media="(prefers-color-scheme: dark)" srcset="portada/vender-escritorio-oscuro.webp"><img src="portada/vender-escritorio.webp" width="1920" height="1200" loading="lazy" alt="Pantalla de venta con los productos como carteles y el total de la cuenta" data-en="Selling screen with products as price signs and the bill total"></picture></article>
+      <article><div><h3><span lang="es">Entregue el recibo</span><span lang="en">Hand over the receipt</span></h3><p><span lang="es">Sale por su impresora Bluetooth, o en PDF por WhatsApp.</span><span lang="en">It prints on your Bluetooth printer, or goes as a PDF on WhatsApp.</span></p></div>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="portada/recibo-movil-oscuro.webp"><img class="tel" src="portada/recibo-movil.webp" width="780" height="1688" loading="lazy" alt="Recibo de una venta con los botones para enviarlo o imprimirlo" data-en="Receipt of a sale with buttons to send or print it"></picture></article>
+      <article><div><h3><span lang="es">Cuadre la caja</span><span lang="en">Balance the till</span></h3><p><span lang="es">Cuente por billetes y monedas. La app le dice si cuadra, si falta o si sobra.</span><span lang="en">Count by notes and coins. The app tells you whether it matches, is short or is over.</span></p></div>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="portada/caja-movil-oscuro.webp"><img class="tel" src="portada/caja-movil.webp" width="780" height="1688" loading="lazy" alt="Pantalla de caja con lo que debe haber y los movimientos del día" data-en="Till screen with the expected amount and the day’s movements"></picture></article>
+    </div>
+  </section>
+
+  <section class="bloque dos-col">
+    <h2><span lang="es">Lo que sale del cuaderno</span><span lang="en">What leaves the notebook</span></h2>
+    <dl>
+      <div><dt><span lang="es">El fiado</span><span lang="en">Customer tabs</span></dt><dd><span lang="es">Cuánto debe cada cliente, qué abonó, cuándo prometió pagar y el cobro listo para WhatsApp.</span><span lang="en">What each customer owes, what they paid back, when they promised to pay and a reminder ready for WhatsApp.</span></dd></div>
+      <div><dt><span lang="es">Sin internet y sin cuenta</span><span lang="en">No internet, no account</span></dt><dd><span lang="es">Puede empezar sin registrarse: los datos quedan en su equipo. Después de la primera visita, vende aunque se caiga la red.</span><span lang="en">You can start without signing up: the data stays on your device. After the first visit it keeps selling even if the network drops.</span></dd></div>
+      <div><dt><span lang="es">Varios negocios y equipos</span><span lang="en">Several shops and devices</span></dt><dd><span lang="es">Con Google, cada negocio queda en su cuenta y usted invita los celulares de quienes venden, cada uno con su propia cuenta.</span><span lang="en">With Google, each shop is kept in your account and you invite your sellers’ phones, each with their own account.</span></dd></div>
+      <div><dt><span lang="es">El inventario</span><span lang="en">Stock</span></dt><dd><span lang="es">Baja con cada venta, también lo que se vende por peso, y avisa antes de que algo se acabe.</span><span lang="en">It goes down with each sale, including goods sold by weight, and warns you before something runs out.</span></dd></div>
+      <div><dt><span lang="es">Los productos</span><span lang="en">Products</span></dt><dd><span lang="es">51.950 de Latinoamérica ya registrados con su código, y más de la cuarta parte con foto; el resto muestra un dibujo de su tipo. Usted solo pone el precio.</span><span lang="en">51,950 from Latin America already registered with their barcode, more than a quarter with a photo; the rest show a drawing of their type. You only set the price.</span></dd></div>
+      <div><dt><span lang="es">Los turnos</span><span lang="en">Shifts</span></dt><dd><span lang="es">Cada persona entra con su PIN y la app lo vuelve a pedir a los 2 minutos sin uso. Quien vende cobra y fía; quien administra cambia precios, anula y, con Google, ve cada entrada y aprueba los equipos.</span><span lang="en">Each person signs in with a PIN, asked again after 2 minutes without use. Sellers charge and give credit; managers change prices, void sales and, with Google, see every sign-in and approve devices.</span></dd></div>
+      <div><dt><span lang="es">Las cuentas del mes</span><span lang="en">The month’s numbers</span></dt><dd><span lang="es">Ventas por forma de pago, IVA por tarifa, ganancia sobre el costo y todo en un archivo que abre Excel.</span><span lang="en">Sales by payment method, VAT by rate, profit over cost and everything in a file Excel opens.</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="precio">
+    <h2><span lang="es">Esto es lo que cuesta</span><span lang="en">This is what it costs</span></h2>
+    <div class="tira"><b class="c">Hoysí</b><small class="c"><span lang="es">Recibo único</span><span lang="en">Only receipt</span></small><hr>
+      <p><span lang="es">La app completa</span><span lang="en">The whole app</span><b>$0</b></p><p><span lang="es">Mensualidad</span><span lang="en">Monthly fee</span><b>$0</b></p><p><span lang="es">Comisión por venta</span><span lang="en">Fee per sale</span><b>$0</b></p><hr>
+      <p class="t"><span>Total</span><b>$0</b></p><hr><small class="c"><span lang="es">Licencia MIT</span><span lang="en">MIT license</span></small></div>
+    <a class="btn p grande crear" href="https://hoysipro.web.app/entrar"><span lang="es">Crear mi tienda</span><span lang="en">Create my shop</span></a>
+  </section>
+
+  <section class="bloque dos-col preguntas">
+    <h2><span lang="es">Antes de empezar</span><span lang="en">Before you start</span></h2>
+    <div>
+      <details name="faq"><summary><span lang="es">¿Qué lee del correo?</span><span lang="en">What does it read in the email?</span></summary><p><span lang="es">Busca los avisos de los bancos que usted elija y comparte con su equipo el valor, el banco, quién envía, el número y la hora. No mueve plata ni entra a su banco.</span><span lang="en">It looks for alerts from the banks you choose and shares with your team the amount, bank, sender, number and time. It moves no money and never signs in to your bank.</span></p></details>
+      <details name="faq"><summary><span lang="es">¿El recibo sirve como factura electrónica?</span><span lang="en">Does the receipt count as an electronic invoice?</span></summary><p><span lang="es">No. Es un comprobante de venta. Si la DIAN le exige facturar electrónicamente, necesita además un proveedor autorizado.</span><span lang="en">No. It is a proof of sale. If the DIAN, the Colombian tax authority, requires you to invoice electronically, you also need an authorized provider.</span></p></details>
+      <details name="faq"><summary><span lang="es">¿Qué impresora necesito?</span><span lang="en">Which printer do I need?</span></summary><p><span lang="es">Una térmica de 58 u 80 mm con Bluetooth de bajo consumo y lenguaje ESC/POS. Si no tiene, use el PDF o la impresora normal.</span><span lang="en">A 58 or 80 mm thermal printer with Bluetooth Low Energy and ESC/POS. If you do not have one, use the PDF or a regular printer.</span></p></details>
+      <details name="faq"><summary><span lang="es">¿Funciona en iPhone?</span><span lang="en">Does it work on iPhone?</span></summary><p><span lang="es">Sí: vender, leer códigos con la cámara, fiar, cerrar y enviar el PDF. Safari no permite imprimir por Bluetooth: para eso use Chrome en Android o en computador.</span><span lang="en">Yes: selling, scanning with the camera, customer tabs, closing and sending the PDF. Safari does not allow Bluetooth printing: for that, use Chrome on Android or a computer.</span></p></details>
+      <details name="faq"><summary><span lang="es">¿Dónde quedan mis datos?</span><span lang="en">Where is my data kept?</span></summary><p><span lang="es">En su equipo. Si entra con Google, también en la nube, en un espacio que abren usted y los equipos que invite. De cada entrada se guardan 90 días la persona, el equipo, la red y la hora. Sin Google no salen del equipo: descargue la copia de seguridad cada semana. Si marca «Compartir con otras tiendas» en un producto, los demás ven su código, nombre y foto, y quién lo registró.</span><span lang="en">On your device. If you sign in with Google, also in the cloud, in a space opened by you and the devices you invite. Each sign-in keeps the person, device, network and time for 90 days. Without Google it never leaves the device: download the backup every week. If you mark a product as shared with other shops, they see its barcode, name and photo, and who registered it.</span></p></details>
+      <details name="faq"><summary><span lang="es">¿Puedo usarla en dos celulares a la vez?</span><span lang="en">Can I use it on two phones at once?</span></summary><p><span lang="es">Sí, con Google. Cada equipo sigue vendiendo y las ventas de ambos se juntan cuando hay internet.</span><span lang="en">Yes, with Google. Each device keeps selling and the sales of both are merged when there is internet.</span></p></details>
+      <details name="faq"><summary><span lang="es">¿El PIN protege mis datos?</span><span lang="en">Does the PIN protect my data?</span></summary><p><span lang="es">Separa turnos y permisos dentro de la app. Con Google, además, un celular desconocido no entra hasta que usted lo apruebe, y puede bloquearlo. No cifra el equipo: póngale también bloqueo de pantalla.</span><span lang="en">It separates shifts and permissions inside the app. With Google, an unknown phone also stays out until you approve it, and you can block it. It does not encrypt the device: set a screen lock too.</span></p></details>
+      <details name="faq" lang="en"><summary>Is the app in English?</summary><p>Not yet. This page is, but the app itself is in Spanish, with Colombian pesos.</p></details>
+    </div>
+  </section>
+</main>
+<footer><span>Hoysí</span><a href="https://hoysipro.web.app/demo"><span lang="es">Demostración</span><span lang="en">Demo</span></a><a href="https://hoysipro.web.app/entrar"><span lang="es">Entrar</span><span lang="en">Sign in</span></a><a href="creditos" aria-haspopup="dialog"><span lang="es">Créditos</span><span lang="en">Credits</span></a></footer>
+<dialog id="creditos" aria-labelledby="creditos-titulo">
+  <div class="hoja" tabindex="-1" autofocus>
+    <header><h2 id="creditos-titulo"><span lang="es">Créditos</span><span lang="en">Credits</span></h2><button class="btn" type="button"><span lang="es">Cerrar</span><span lang="en">Close</span></button></header>
+    <section><h3>Hoysí</h3><ul>
+      <li>© 2026 <a href="https://github.com/eyverode" target="_blank" rel="noopener">eyverode</a>. <span lang="es">Licencia MIT.</span><span lang="en">MIT license.</span></li></ul></section>
+    <section><h3><span lang="es">Letra</span><span lang="en">Typefaces</span></h3><ul>
+      <li><a href="https://fonts.google.com/specimen/Dela+Gothic+One" target="_blank" rel="noopener">Dela Gothic One</a>, © 2020 The Dela Gothic Project Authors. <a href="fuentes/OFL-DelaGothicOne.txt" target="_blank" rel="noopener">SIL Open Font License 1.1</a>.</li>
+      <li><a href="https://github.com/googlefonts/atkinson-hyperlegible-next" target="_blank" rel="noopener">Atkinson Hyperlegible Next</a>, © 2020-2024 The Atkinson Hyperlegible Next Project Authors. <a href="fuentes/OFL-Atkinson.txt" target="_blank" rel="noopener">SIL Open Font License 1.1</a>.</li></ul></section>
+    <section><h3><span lang="es">Película</span><span lang="en">Film</span></h3><ul>
+      <li>“No Frills Cumbia”, Kevin MacLeod (<a href="https://incompetech.com/music/royalty-free/" target="_blank" rel="noopener">incompetech.com</a>). <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <span lang="es">Recortada y mezclada con efectos.</span><span lang="en">Shortened and mixed with sound effects.</span></li>
+      <li><span lang="es">Efectos: </span><span lang="en">Sound effects: </span><a href="https://mixkit.co/free-sound-effects/" target="_blank" rel="noopener">Mixkit</a>, <a href="https://github.com/GFXER/sfx-library" target="_blank" rel="noopener">sfx-library</a>.</li></ul></section>
+    <section><h3><span lang="es">Lector de códigos</span><span lang="en">Barcode reader</span></h3><ul>
+      <li><a href="https://github.com/Sec-ant/zxing-wasm" target="_blank" rel="noopener">zxing-wasm</a>, © 2023 Ze-Zheng Wu. <span lang="es"><a href="zxing/LICENSE-zxing-wasm.txt" target="_blank" rel="noopener">Licencia MIT</a></span><span lang="en"><a href="zxing/LICENSE-zxing-wasm.txt" target="_blank" rel="noopener">MIT license</a></span>.</li>
+      <li>zxing-cpp. <span lang="es"><a href="zxing/LICENSE-zxing-cpp.txt" target="_blank" rel="noopener">Licencia Apache 2.0</a></span><span lang="en"><a href="zxing/LICENSE-zxing-cpp.txt" target="_blank" rel="noopener">Apache 2.0 license</a></span>.</li></ul></section>
+    <section><h3><span lang="es">Catálogo</span><span lang="en">Catalog</span></h3><ul>
+      <li><span lang="es">Datos de <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, Open Beauty Facts y Open Products Facts, con <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>. Nuestro catálogo, <a href="https://hoysipro.web.app/catalogo/latam.tsv" target="_blank" rel="noopener">latam.tsv</a>, es una base derivada y conserva esa licencia.</span><span lang="en">Data from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, Open Beauty Facts and Open Products Facts, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>. Our catalog, <a href="https://hoysipro.web.app/catalogo/latam.tsv" target="_blank" rel="noopener">latam.tsv</a>, is a derived database and keeps that license.</span></li>
+      <li><span lang="es">Las fotos vienen de tiendas en línea: Jumbo, D1, Olímpica, Makro, La Rebaja, Farmatodo y Mercacentro (Colombia); Carrefour, Jumbo, Vea, Más Online y Día (Argentina); Metro, Wong y Plaza Vea (Perú); Chedraui (México); Walmart (Costa Rica, Guatemala y El Salvador) y Super Xtra (Panamá). Son de sus dueños y las licencias anteriores no las cubren. Hoysí no tiene relación con ellas; si una foto es tuya, pide retirarla en <a href="https://github.com/eyverode" target="_blank" rel="noopener">GitHub</a>.</span><span lang="en">Photos come from online stores: Jumbo, D1, Olímpica, Makro, La Rebaja, Farmatodo and Mercacentro (Colombia); Carrefour, Jumbo, Vea, Más Online and Día (Argentina); Metro, Wong and Plaza Vea (Peru); Chedraui (Mexico); Walmart (Costa Rica, Guatemala and El Salvador) and Super Xtra (Panama). They belong to their owners and the licenses above do not cover them. Hoysí is not related to them; if a photo is yours, ask for its removal on <a href="https://github.com/eyverode" target="_blank" rel="noopener">GitHub</a>.</span></li></ul></section>
+  </div>
+</dialog>
+</body>
+</html>

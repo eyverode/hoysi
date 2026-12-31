@@ -1,0 +1,20 @@
+{
+  "name": "Hoysí",
+  "short_name": "Hoysí",
+  "description": "Cobra, imprime y cuadra la caja de tu tienda, sin internet.",
+  "lang": "es",
+  "id": "app.html",
+  "start_url": "/entrar",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1b2cff",
+  "icons": [
+    { "src": "icono.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Vender", "url": "/vender", "icons": [{ "src": "icono-512.png", "sizes": "512x512" }] },
+    { "name": "Caja", "url": "/caja", "icons": [{ "src": "icono-512.png", "sizes": "512x512" }] }
+  ]
+}

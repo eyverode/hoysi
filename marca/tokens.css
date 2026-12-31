@@ -1,0 +1,9 @@
+:root{ /* Identidad «Hoysí». La app usa los mismos valores en app/base.css. */
+  --azul:#1b2cff;       /* lo que se cobra y la portada: siempre con blanco encima; de noche #3444ff */
+  --claro:#d3d8ff;      /* vuelto, caja y lo que se cuenta: siempre con --noche encima */
+  --noche:#070b3d;      /* letra, y el fondo de noche */
+  --apagado:#eceeff;    /* productos en la góndola; de noche #1a2170 */
+  --fondo:#fff; --tinta:#070b3d; --tinta-2:#474d86; --alerta:#a80f3a;
+  --rotulo:'Dela Gothic One',Impact,sans-serif;
+  --fuente:'Atkinson Hyperlegible Next',Verdana,sans-serif;
+}

@@ -1,0 +1,16 @@
+name = "hoysi-acceso"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+PROYECTO = "hoysipro" # proyecto de Firebase: solo valen sus tokens
+ORIGEN = "https://eyver.top,https://hoysipro.web.app,https://hoysipro.firebaseapp.com"
+
+# Un Durable Object con SQLite por tienda (entra en el plan gratis)
+[[durable_objects.bindings]]
+name = "TIENDA"
+class_name = "Tienda"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Tienda"]

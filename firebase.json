@@ -1,0 +1,19 @@
+{
+  "firestore": { "rules": "firestore.rules", "location": "us-east1" },
+  "hosting": {
+    "predeploy": "node scripts/version.mjs",
+    "public": "app",
+    "trailingSlash": false,
+    "rewrites": [
+      { "source": "/creditos", "destination": "/index.html" },
+      { "source": "/@(entrar|inicio|vender|productos|fiado|ventas|caja|pagos|ajustes)", "destination": "/app.html" },
+      { "source": "/demo", "destination": "/app.html" },
+      { "source": "/demo/**", "destination": "/app.html" }
+    ],
+    "headers": [
+      { "source": "**", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/catalogo/fotos/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+    ]
+  },
+  "emulators": { "auth": { "host": "127.0.0.1", "port": 9099 }, "ui": { "enabled": false } }
+}

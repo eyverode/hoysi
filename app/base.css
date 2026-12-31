@@ -1,0 +1,79 @@
+/* Marca «Hoysí»: el letrero de «Hoy no fío, mañana sí» sin lo de la mitad. Un azul de lado a lado y letra gruesa. Tokens, texto, botones, letreros y recibo: los comparten la portada y la app. */
+@font-face { font-family: 'Dela Gothic One'; src: url(fuentes/dela-gothic-one.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; src: url(fuentes/atkinson.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --fondo: #ffffff; --carta: #ffffff; --relleno: #eceeff; --linea: #c3c8f5;
+  --tinta: #070b3d; --tinta-2: #474d86; --alerta: #a80f3a;
+  /* azul: lo que se cobra, siempre con blanco encima. claro: lo que se cuenta, siempre con --noche encima */
+  --azul: #1b2cff; --claro: #d3d8ff; --noche: #070b3d; --apagado: #eceeff; --la-i: #1b2cff;
+  --verde: var(--azul); --sobre-verde: #ffffff; --verde-suave: var(--relleno);
+  --r-s: 8px; --r-m: 14px; --r-l: 22px;
+  --mv-sale: cubic-bezier(.32, .72, 0, 1); --mv-pega: cubic-bezier(.3, 1.5, .5, 1);
+  --rotulo: 'Dela Gothic One', 'Arial Black', Impact, sans-serif;
+  --fuente: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+}
+@media (prefers-color-scheme: dark) { /* la tienda de noche: el letrero sigue encendido */
+  :root { --fondo: #070b3d; --carta: #0e1455; --relleno: #1a2170; --linea: #333c96; --tinta: #f0f1ff; --tinta-2: #b6bcf2; --alerta: #ff9db9; --azul: #3444ff; --apagado: #1a2170; --la-i: #97a1ff; }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--fondo); color: var(--tinta); font: 400 1.0625rem/1.5 var(--fuente); font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-family: var(--rotulo); font-weight: 400; line-height: 1.08; letter-spacing: -.045em; word-spacing: .14em; text-wrap: balance; overflow-wrap: anywhere; }
+ul { list-style: none; }
+img, video { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--tinta); text-underline-offset: .2em; }
+small { font-size: .875rem; color: var(--tinta-2); letter-spacing: 0; word-spacing: 0; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.solo-voz { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 8px 20px; border: 0; border-radius: var(--r-m); background: none; box-shadow: inset 0 0 0 2px var(--tinta); color: var(--tinta); font-size: 1.125rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; text-align: center; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--relleno); }
+.btn:active { translate: 0 2px; }
+.btn:disabled { opacity: .5; cursor: default; translate: none; }
+.btn.p { background: var(--azul); color: #fff; box-shadow: none; }
+.btn.p:hover { background: color-mix(in srgb, var(--azul), #000 18%); }
+.btn.peligro { color: var(--alerta); box-shadow: inset 0 0 0 2px var(--alerta); }
+.btn.grande { min-height: 60px; padding: 12px 28px; font-size: 1.3125rem; }
+.btn small { font-family: var(--fuente); color: inherit; }
+.ic { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Letrero: azul (lo que se cobra), claro (lo que se cuenta) o apagado. Uno azul por pantalla. */
+.cartel { background: var(--azul); color: #fff; padding: 20px; text-align: center; border-radius: var(--r-l); }
+.cartel.ama { background: var(--claro); color: var(--noche); }
+.cartel.apagado { background: var(--apagado); color: var(--tinta); }
+.cartel small, .cartel a { color: inherit; }
+.cartel :focus-visible { outline-color: currentColor; }
+.pega { animation: pega 260ms var(--mv-pega) both; }
+@keyframes pega { from { transform: translateY(-18px) scale(.97); } to { transform: none; } }
+
+/* veredicto de una transferencia: se distingue por la palabra, el icono y la forma, no solo por el color */
+.veredicto { border-radius: var(--r-m); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 14px; padding: 16px 18px; overflow-wrap: anywhere; }
+.veredicto .ic { grid-row: span 2; width: 40px; height: 40px; }
+.veredicto b { font-family: var(--rotulo); font-size: 1.75rem; font-weight: 400; line-height: 1.1; }
+.veredicto small { color: inherit; }
+.veredicto.llego { background: var(--claro); color: var(--noche); }
+.veredicto.todavia { border: 3px dashed var(--tinta); }
+.veredicto.usado { border: 6px double var(--alerta); color: var(--alerta); }
+.veredicto.sin-vigilar { background: repeating-linear-gradient(-45deg, var(--relleno) 0 10px, var(--fondo) 10px 20px); box-shadow: inset 0 0 0 2px var(--tinta); }
+
+/* El recibo: papel a una tinta */
+.ranura { position: relative; width: 100%; max-width: 340px; }
+.tira { padding: 20px 18px 24px; background: #fff; color: #070b3d; font-size: .9375rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.tira b { font-weight: 700; }
+.tira p { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+.tira .c { display: block; text-align: center; }
+.tira small { color: #474d86; }
+.tira hr { border: 0; border-top: 2px dashed #070b3d; margin: 10px 0; }
+.tira .t { align-items: baseline; font-family: var(--rotulo); font-size: 1.5rem; letter-spacing: -.045em; }
+.tira .t b { font-weight: 400; }
+/* La í: una persona con su cuenta adentro. El nivel lo pone laI() en app.js. */
+.la-i { display: block; flex: none; width: 17px; height: 54px; overflow: visible; fill: var(--la-i); }
+.la-i .cuenta { opacity: .28; }
+.la-i .nivel { transform-box: fill-box; transform-origin: 50% 100%; }
+.entra .la-i .nivel { animation: llena .7s var(--mv-sale) both; }
+@keyframes llena { from { transform: scale(1, 0); } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
