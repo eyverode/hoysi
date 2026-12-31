@@ -25,7 +25,9 @@ test('solo se muestran fotos del catálogo o propias', () => {
   assert.equal(fotoSegura('/catalogo/fotos/7702011110794.webp'), '/catalogo/fotos/7702011110794.webp');
   for (const mala of ['/catalogo/fotos/../app.js', '/catalogo/fotos/1.webp?x', '//otro.com/catalogo/fotos/1.webp']) assert.equal(fotoSegura(mala), '');
 });
-test('cada foto anunciada existe, y las de la tienda de ejemplo también', () => {
+// Las fotos no van en el repositorio (ver .gitignore): en un clon limpio esta prueba se salta y lo dice.
+const sinFotos = !existsSync(new URL('../app/catalogo/fotos/', import.meta.url)) && 'faltan las fotos de app/catalogo/fotos';
+test('cada foto anunciada existe, y las de la tienda de ejemplo también', { skip: sinFotos }, () => {
   const ruta = c => new URL(`../app/catalogo/fotos/${c}.webp`, import.meta.url);
   const con = readFileSync(new URL('../app/catalogo/latam.tsv', import.meta.url), 'utf8').split(/\r?\n/).map(l => l.split('\t')).filter(f => f[4]);
   assert.ok(con.length > 2800);
