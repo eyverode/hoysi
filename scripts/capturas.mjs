@@ -1,4 +1,4 @@
-// Regenera los PNG del ícono y las capturas de la portada y del README. Uso: node scripts/capturas.mjs [pantalla… banner iconos]
+// Regenera los PNG del ícono y las capturas de la portada y del README. Uso: node scripts/capturas.mjs [pantalla… iconos]. Los banners: marca/banner.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { abrir } from './navegador.mjs';
@@ -21,16 +21,6 @@ const PASOS = {
   acceso: ['demo/entrar'],
 };
 
-// Banners de los README, desde marca/banner.html: una ventana para los tres
-const banners = async () => {
-  const n = await abrir({ ancho: 1280, alto: 400 });
-  for (const l of ['es', 'en', 'zh']) {
-    await n.ir(new URL('../marca/banner.html?' + l, import.meta.url).href);
-    await n.evaluar('document.fonts.ready.then(() => 1)');
-    writeFileSync(ruta(`.github/banner-${l}.png`), await n.foto());
-  }
-  await n.cerrar();
-};
 const iconos = async () => {
   const svg = readFileSync(ruta('marca/icono-app.svg'), 'utf8'); // a sangre: cada sistema recorta a su forma
   for (const lado of [180, 512]) {
@@ -40,8 +30,8 @@ const iconos = async () => {
     await n.cerrar();
   }
 };
-const pide = process.argv.slice(2); // nombres de pantallas, «banner» o «iconos»; sin nada, todo
-await Promise.all([(!pide.length || pide.includes('banner')) && banners(), (!pide.length || pide.includes('iconos')) && iconos()]);
+const pide = process.argv.slice(2); // nombres de pantallas, o «iconos»; sin nada, todo
+if (!pide.length || pide.includes('iconos')) await iconos();
 
 mkdirSync(ruta('app/portada'), { recursive: true });
 const s = await servir();

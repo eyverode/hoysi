@@ -1,0 +1,139 @@
+{
+ "titulo": "Hoysí, English voice-over",
+ "voz": {
+  "modo": "off",
+  "confirmado": "English voice only (2026-12-31)",
+  "idioma": "en",
+  "modelo": "eleven_v4",
+  "formato": "mp3_44100_128",
+  "ajustes": {
+   "stability": 0.45,
+   "similarity": 0.75
+  }
+ },
+ "pronuncia": {
+  "Hoysí": "Oy-SEE",
+  "Doña": "DOH-nya"
+ },
+ "reparto": {
+  "V": {
+   "voice_id": "tnSpp4vdxKPjI9w0GnoV",
+   "origen": "biblioteca",
+   "caracter": "bright, neighbourly"
+  }
+ },
+ "escenas": [
+  {
+   "id": "e1",
+   "t": [
+    0.2,
+    4.4
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "The sign says no credit. The notebook disagrees.",
+     "direccion": "playful, knowing"
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "t": [
+    4.6,
+    6.95
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "Hoysí, for shops that do give credit.",
+     "direccion": "bright, proud"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "t": [
+    7.15,
+    11.2
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "Doña Rosa pays little by little, until she's all paid up.",
+     "direccion": "warm, storytelling"
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "t": [
+    11.6,
+    14.1
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "A screenshot is not a payment.",
+     "direccion": "firm, slightly tense"
+    }
+   ]
+  },
+  {
+   "id": "e5",
+   "t": [
+    14.35,
+    16.4
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "The bank's own alert tells you.",
+     "direccion": "relieved, clear"
+    }
+   ]
+  },
+  {
+   "id": "e6",
+   "t": [
+    16.6,
+    19.0
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "It says which notes to hand back.",
+     "direccion": "helpful, light"
+    }
+   ]
+  },
+  {
+   "id": "e7",
+   "t": [
+    19.1,
+    21.7
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "The till balances, even offline.",
+     "direccion": "assured"
+    }
+   ]
+  },
+  {
+   "id": "e8",
+   "t": [
+    21.8,
+    25.4
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "Hoysí. Today, the answer is yes.",
+     "direccion": "warm, smiling"
+    }
+   ]
+  }
+ ]
+}

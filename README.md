@@ -22,7 +22,7 @@
 </div>
 
 <p align="center">
-  <img src=".github/banner-en.png" alt="Hoysí" width="100%">
+  <img src=".github/banner-en.webp" alt="Hoysí" width="100%">
 </p>
 
 ## Why Hoysí
@@ -80,7 +80,7 @@ Corner shops all over Latin America sell on credit and keep it in a notebook. Ad
 
 https://github.com/user-attachments/assets/99f608a5-e7f5-4a3b-8430-c17192a2a147
 
-<sub>26 seconds, no voice. It starts muted: turn the sound on. Also on [the website](https://eyver.top/hoysi/#film).</sub>
+<sub>26 seconds, in English. It starts muted: turn the sound on. Also on [the website](https://eyver.top/hoysi/#film).</sub>
 
 ## Screenshots
 
@@ -195,7 +195,7 @@ The code is under the [MIT](LICENSE) license. The catalog, `app/catalogo/latam.t
 - [Dela Gothic One](app/fuentes/OFL-DelaGothicOne.txt) and [Atkinson Hyperlegible Next](app/fuentes/OFL-Atkinson.txt) are open fonts (SIL OFL).
 - The barcode reader is zxing-wasm ([MIT](app/zxing/LICENSE-zxing-wasm.txt)) over zxing-cpp ([Apache 2.0](app/zxing/LICENSE-zxing-cpp.txt)).
 - Catalog data: [Open Food Facts](https://world.openfoodfacts.org), Open Beauty Facts and Open Products Facts. [The source of each photo](docs/fotos-tiendas.tsv) is recorded, so any of them can be taken down.
-- Film music: “No Frills Cumbia” by [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shortened and mixed with sound effects.
+- Film music: “No Frills Cumbia” by [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shortened and mixed with voice and sound effects. Narration made with ElevenLabs.
 
 ## Star History
 

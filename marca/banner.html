@@ -1,33 +1,45 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<title>Banner del README</title>
-<!-- Fuente de .github/banner-{es,en,zh}.png (1280×400). Los saca scripts/capturas.mjs con ?es, ?en y ?zh. -->
-<link rel="stylesheet" href="../app/base.css">
-<style>
-  body { position: relative; width: 1280px; height: 400px; overflow: hidden; border-radius: 16px; background: #1b2cff; color: #fff; }
-  svg { position: absolute; left: 44px; top: 66px; height: 262px; overflow: visible; fill: #fff; }
-  .hueco { opacity: .3; }
-  h1 { position: absolute; right: 44px; bottom: 158px; width: 336px; font: 700 34px/1.08 var(--fuente); letter-spacing: -.03em; word-spacing: 0; }
-  p { position: absolute; right: 44px; top: 258px; width: 336px; font-size: 19px; line-height: 1.3; }
-</style>
-</head>
-<body>
-<svg viewBox="0 0 309.1 99.3" aria-hidden="true"><path transform="translate(-4.00,73.10)" d="M87.8 -72.6Q87.1 -55.7 87.1 -36.3Q87.1 -16.9 87.8 0H64.3V-27.2H27.5V0H4Q4.8 -19.4 4.8 -36.3Q4.8 -53.2 4 -72.6H27.5V-45.4H64.3V-72.6ZM89.3 -27.5Q89.3 -40 97.35 -47.8Q105.4 -55.6 122.5 -55.6Q134 -55.6 141.75 -51.85Q149.5 -48.1 153.2 -41.75Q156.9 -35.4 156.9 -27.5Q156.9 -14.6 148.35 -6.8Q139.8 1 122.5 1Q105.4 1 97.35 -6.85Q89.3 -14.7 89.3 -27.5ZM135.8 -27.4Q135.8 -32.3 132.6 -35.45Q129.4 -38.6 122.9 -38.6Q116.4 -38.6 113.4 -35.5Q110.4 -32.4 110.4 -27.4Q110.4 -22.2 113.4 -19.1Q116.4 -16 122.9 -16Q129.4 -16 132.6 -19.1Q135.8 -22.2 135.8 -27.4ZM224.2 -54.6 221.9 -48.8Q212.4 -23.5 202 0Q196.6 12 186.4 19.25Q176.2 26.5 160.8 26.2Q158.9 17.9 157.65 13.25Q156.4 8.6 154.4 3.9Q159.9 5.2 164.7 5.2Q172.5 5.2 177.1 1.9Q173.5 -8.8 168.6 -21.1Q163.7 -33.4 154.4 -54.6H178.1Q179.3 -49.6 181.4 -43Q183.5 -36.4 185.6 -30.3Q186.2 -28.4 187.55 -24.55Q188.9 -20.7 189.7 -18.1L192.3 -26Q199.8 -47.7 201.2 -54.6ZM221.7 -8.5 232.2 -22.8Q236.8 -19.5 243.3 -17.65Q249.8 -15.8 254.5 -15.8Q259 -15.8 261.45 -17.05Q263.9 -18.3 263.9 -20.3Q263.9 -21.9 262.7 -22.8Q261.5 -23.7 259.4 -23.7Q258.1 -23.7 256.45 -23.6Q254.8 -23.5 253.8 -23.4Q248.6 -22.8 243.1 -22.8Q234.2 -22.8 228.65 -26.15Q223.1 -29.5 223.1 -37.1Q223.1 -45.9 231.4 -50.75Q239.7 -55.6 255.8 -55.6Q263.7 -55.6 271.75 -53.35Q279.8 -51.1 286 -46.6L274.5 -35Q268.8 -38 263.85 -39.25Q258.9 -40.5 253.9 -40.5Q250.4 -40.5 247.9 -39.1Q245.4 -37.7 245.4 -35.9Q245.4 -34.5 246.45 -33.7Q247.5 -32.9 249.2 -32.9Q250.9 -32.9 253.9 -33.2Q261.2 -33.7 264.8 -33.7Q275.2 -33.7 280.9 -30.2Q286.6 -26.7 286.6 -19.5Q286.6 -8.7 278.2 -3.85Q269.8 1 255 1Q246.6 1 237.95 -1.35Q229.3 -3.7 221.7 -8.5ZM289.2 0Q289.9 -16.1 289.9 -26.6Q289.9 -39.1 289.1 -54.6H313.1Q312.3 -39.7 312.3 -26.6Q312.3 -15.6 313 0ZM304.3 -57.6H291.6L294 -73.1H312.5Z"/></svg>
-<h1></h1>
-<p></p>
+<!doctype html><meta charset="utf-8"><title>Hoysí</title>
+<!-- README banner, 1280×400, 10 s loop: node marca/banner.mjs. Frame 0 is already the whole picture. -->
+<style>@font-face{font-family:Dela;src:url(video/dela-gothic-one.woff2)}@font-face{font-family:Atk;src:url(video/atkinson.woff2);font-weight:200 800}html,body{margin:0;background:transparent}canvas{display:block;width:1280px;height:400px}</style>
+<canvas width="1280" height="400"></canvas>
 <script>
-const T = {
-  es: ['La caja de la tienda que sí fía', 'Venda, fíe y cuadre la caja. Vea si la transferencia llegó sin pedir captura.'],
-  en: ['The till for shops that do give credit', 'Sell, keep customer tabs and balance the till. Check a transfer without a screenshot.'],
-  zh: ['给愿意赊账的小店用的收银台', '卖货、赊账、对账。不用截图，就能确认转账是否到账。'],
-};
-const l = location.search.slice(1) in T ? location.search.slice(1) : 'es';
-document.documentElement.lang = l;
-const [titulo, texto] = T[l];
-document.querySelector('h1').textContent = titulo;
-document.querySelector('p').textContent = texto;
+// The name opens into the sign of every corner shop, "Hoy no fío, mañana sí". The middle is crossed out and the name is left.
+// Then its í empties, and each payment fills it again.
+const DUR=window.DUR=10,W=1280,H=400,BLUE='#1b2cff',LILAC='#d3d8ff',NIGHT='#070b3d',c=document.querySelector('canvas'),g=c.getContext('2d');
+const L=new URLSearchParams(location.search).get('lang')||'en',TX={
+  en:[['The till for shops','that do give credit'],['Sell, keep customer tabs and balance','the till. Check a transfer without','a screenshot.'],['The sign says:','no credit today.'],'Doña Rosa owes','all paid up.'],
+  es:[['La caja de la tienda','que sí fía'],['Venda, fíe y cuadre la caja.','Vea si la transferencia llegó','sin pedir captura.'],['El letrero dice:','hoy no se fía.'],'Doña Rosa debe','a paz y salvo.'],
+  zh:[['给愿意赊账的小店','用的收银台'],['卖货、赊账、对账。','不用截图，就能确认','转账是否到账。'],['牌子上写着：','今天不赊账。'],'罗莎大妈欠','全部还清。']}[L];
+const cl=x=>Math.max(0,Math.min(1,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,mix=(a,b,k)=>a+(b-a)*k,zoom=(a,b,k)=>Math.exp(mix(Math.log(a),Math.log(b),k)),pop=x=>x<=0?0:x>=1?1:1+2.2*(x-1)**3+1.2*(x-1)**2;
+const F=(size,f='Dela',w=400)=>{g.font=`${w} ${size}px ${f},"Microsoft YaHei"`;g.letterSpacing=(f==='Dela'?-.055:L==='zh'?0:-.025)*size+'px'};
+const T=(s,x,y,size,col='#fff',f='Dela',w=400,a=1)=>{if(a<=0)return;g.save();g.globalAlpha*=a;F(size,f,w);g.fillStyle=col;g.fillText(s,x,y);g.restore()};
+// a line comes up from behind its own baseline, and leaves the same way
+const rise=(s,x,y,size,w,t,a,b)=>{const i=t<1&&a===0?1:out(u(t,a,a+.5)),o=io(u(t,b-.3,b));if(i<=0||o>=1)return;g.save();g.beginPath();g.rect(x-6,y-size*.95,460,size*1.28);g.clip();T(s,x,y+size*1.3*(1-i)-size*1.3*o,size,'#fff','Atk',w);g.restore()};
+const STEM=new Path2D('M35.02 96Q35.9 75.74 35.9 62.52Q35.9 46.79 34.9 27.28H65.1Q64.1 46.04 64.1 62.52Q64.1 76.37 64.98 96Z'),TILDE=new Path2D('M54.03 23.51H38.04L41.06 4H64.35Z');
+function letter(x,base,h,level,lid){const s=h/92;g.save();g.translate(x-34.9*s,base-96*s);g.scale(s,s);g.fillStyle='#fff';if(level<1){g.save();g.globalAlpha=.3;g.fill(STEM);g.restore()}
+  if(level>0){g.save();g.beginPath();g.rect(0,96-68.8*level,120,80);g.clip();g.fill(STEM);g.restore()}
+  g.save();g.translate(41,23.5);g.rotate(-lid*.62);g.translate(-41,-23.5-lid*7);g.fill(TILDE);g.restore();g.restore()}
+const M={},X0=44,GAP=.02,IW=.24,IH=.731,WIDE=816;let S0,S1;
+window.listo=Promise.all([document.fonts.load('400 100px Dela','Hoysí$'),document.fonts.load('700 60px Atk','ñ')]).then(()=>{if(!document.fonts.check('400 100px Dela'))throw Error('font');
+  for(const s of['Hoy','s','Hoy ','mañana ','no fío,','mañana']){F(100);M[s]=g.measureText(s).width/100}S1=WIDE/(M.Hoy+M.s+GAP+IW);S0=WIDE/(M['mañana ']+M.s+GAP+IW)});
+const SLIPS=[['Don Julio','$10.400',520,64,-.05,2.55],['Doña Marta','$40.200',250,214,.04,2.85],['Doña Rosa','$38.000',590,250,-.035,3.15]];
+const PAY=[[5.75,10000],[6.25,10000],[6.75,18000]],pesos=n=>'$'+String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.');
+window.render=t=>{t%=DUR;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,W,H);g.save();g.beginPath();g.roundRect(0,0,W,H,28);g.clip();g.fillStyle=BLUE;g.fillRect(0,0,W,H);
+  const open=io(u(t,1.25,2.15))*(1-io(u(t,4.05,4.95))),k=1-open,shown=out(u(t,1.75,2.35)),cut=u(t,3.6,3.95),gone=u(t,4,4.5);
+  const y1=mix(168,259,k),y2=mix(330,259,k),s=zoom(S0,S1,k),xs=X0+mix(M['mañana ']*S0,M.Hoy*S1,k);
+  T('Hoy',X0,y1,s);T('s',xs,y2,s);
+  let level=1-io(u(t,4.95,5.5)),lid=0;PAY.forEach(([b,p])=>{level+=p/38000*pop(u(t,b,b+.4));lid+=Math.sin(3.1416*u(t,b-.3,b+.12))*.85});if(t<4.9)level=1;level=cl(level);lid+=Math.sin(3.1416*u(t,7.05,7.5))*.5;
+  const ix=xs+(M.s+GAP)*s,ih=IH*s;
+  PAY.forEach(([b,p])=>{const q=u(t,b-.42,b+.05);if(q<=0||q>=1)return;const mouth=y2-ih*.748;g.save();g.beginPath();g.rect(0,-200,W,mouth+200);g.clip();g.translate(ix+ih*.164+(1-out(q))*120,mix(-70,mouth+52,q*q));g.rotate(mix(.9,1.571,out(q)));g.fillStyle=LILAC;g.beginPath();g.roundRect(-44,-23,88,46,6);g.fill();F(19);g.fillStyle=NIGHT;g.textAlign='center';g.fillText(pesos(p),0,7);g.restore()});
+  letter(ix,y2,ih,level,lid);
+  if(t>1.7&&t<4.6)[['no fío,',X0+M['Hoy ']*S0,168],['mañana',X0,330]].forEach(([w,x,y],i)=>{const q=io(cl(gone*1.25-i*.25)),a=shown*(1-.5*cut);if(q>.92)return;g.save();g.beginPath();g.rect(0,y-S0*.86,870,S0*1.16);g.clip();g.translate(x+M[w]*S0*.33*q,y-S0*.3);g.scale(1,1-q);T(w,0,S0*.3+(1-shown)*S0,S0,'#fff','Dela',400,a);
+    const z=out(cl(cut*1.9-i*.9));if(z>0){g.fillStyle='#fff';g.rotate(-.018);g.fillRect(-8,-7,(M[w]*S0+12)*z,15)}g.restore()});
+  SLIPS.forEach(([n,v,x,y,r,a],i)=>{const q=u(t,a-.16,a);if(q<=0)return;const d=Math.max(0,t-3.62-i*.04),Y=y+d*d*1500-d*240;if(Y>520)return;g.save();g.globalAlpha=cl(q*3);g.translate(x+105+d*(i%2?-140:150),Y+45);g.rotate(r+d*(i%2?-1.5:1.3));const z=mix(1.6,1,q*q)*(1-.05*Math.sin(3.14*u(t,a,a+.16)));g.scale(z,z);g.fillStyle=LILAC;g.beginPath();g.roundRect(-108,-45,216,90,9);g.fill();T(n,-94,-13,21,NIGHT,'Atk',700);T(v,-94,29,37,NIGHT);g.restore()});
+  // the right-hand column
+  const x=904,en=t<1.5?0:7.95,ex=t<1.5?1.6:99;TX[0].forEach((l,i)=>rise(l,x,188+i*37,34,700,t,en&&en+i*.07,ex+i*.04));TX[1].forEach((l,i)=>rise(l,x,274+i*25,19.5,450,t,en&&en+.15+i*.05,ex+.06+i*.03));
+  TX[2].forEach((l,i)=>rise(l,x,188+i*37,34,700,t,1.75+i*.07,4.1));
+  if(t>5&&t<8.1){const paid=t>=7.1;let v=38000*out(u(t,5.05,5.5));PAY.forEach(([b,p])=>v-=p*out(u(t,b+.02,b+.3)));rise(TX[3],x,188,30,700,t,5.05,7.15);
+    if(!paid){g.save();const z=1+.05*Math.max(...PAY.map(([b])=>Math.sin(3.1416*u(t,b,b+.24))));g.translate(x,262);g.scale(z,z);T(pesos(Math.max(0,Math.round(v/100)*100)),-2,0,57,'#fff','Dela',400,u(t,5.05,5.25));g.restore()}
+    else{rise('Doña Rosa',x,188,30,700,t,7.1,8.05);g.save();g.beginPath();g.rect(x-6,200,380,90);g.clip();const i=out(u(t,7.1,7.5)),o=io(u(t,7.72,8.05));T(TX[4],x-1,256+70*(1-i)-80*o,L==='en'?50:44,'#fff');g.restore()}}
+  g.restore()};
 </script>
-</body>
-</html>

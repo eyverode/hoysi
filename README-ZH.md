@@ -22,7 +22,7 @@
 </div>
 
 <p align="center">
-  <img src=".github/banner-en.png" alt="Hoysí" width="100%">
+  <img src=".github/banner-en.webp" alt="Hoysí" width="100%">
 </p>
 
 ## 为什么选择 Hoysí
@@ -80,7 +80,7 @@
 
 https://github.com/user-attachments/assets/99f608a5-e7f5-4a3b-8430-c17192a2a147
 
-<sub>时长 26 秒，无旁白。默认静音播放，请打开声音。也可在[网站上](https://eyver.top/hoysi/#film)观看。</sub>
+<sub>时长 26 秒，英语配音。默认静音播放，请打开声音。也可在[网站上](https://eyver.top/hoysi/#film)观看。</sub>
 
 ## 截图
 
@@ -195,7 +195,7 @@ node scripts/capturas.mjs    # draws every image on this page again
 - [Dela Gothic One](app/fuentes/OFL-DelaGothicOne.txt) 和 [Atkinson Hyperlegible Next](app/fuentes/OFL-Atkinson.txt) 是开放字体（SIL OFL）。
 - 条形码识别使用 zxing-wasm（[MIT](app/zxing/LICENSE-zxing-wasm.txt)），基于 zxing-cpp（[Apache 2.0](app/zxing/LICENSE-zxing-cpp.txt)）。
 - 目录数据：[Open Food Facts](https://world.openfoodfacts.org)、Open Beauty Facts 和 Open Products Facts。[每张照片的来源](docs/fotos-tiendas.tsv)都有记录，便于撤下任何一张。
-- 影片音乐：[Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 的 “No Frills Cumbia”，经剪短并混入音效。
+- 影片音乐：[Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 的 “No Frills Cumbia”，经剪短并与旁白和音效混合。旁白由 ElevenLabs 制作。
 
 ## 星标历史
 

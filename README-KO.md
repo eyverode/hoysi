@@ -22,7 +22,7 @@
 </div>
 
 <p align="center">
-  <img src=".github/banner-en.png" alt="Hoysí" width="100%">
+  <img src=".github/banner-en.webp" alt="Hoysí" width="100%">
 </p>
 
 ## 왜 Hoysí인가
@@ -80,7 +80,7 @@
 
 https://github.com/user-attachments/assets/99f608a5-e7f5-4a3b-8430-c17192a2a147
 
-<sub>26초, 내레이션 없음. 처음에는 음소거 상태이니 소리를 켜세요. [웹사이트](https://eyver.top/hoysi/#film)에서도 볼 수 있습니다.</sub>
+<sub>26초, 영어 음성. 처음에는 음소거 상태이니 소리를 켜세요. [웹사이트](https://eyver.top/hoysi/#film)에서도 볼 수 있습니다.</sub>
 
 ## 스크린샷
 
@@ -195,7 +195,7 @@ node scripts/capturas.mjs    # draws every image on this page again
 - [Dela Gothic One](app/fuentes/OFL-DelaGothicOne.txt)과 [Atkinson Hyperlegible Next](app/fuentes/OFL-Atkinson.txt)는 공개 글꼴(SIL OFL)입니다.
 - 바코드 판독기는 zxing-cpp([Apache 2.0](app/zxing/LICENSE-zxing-cpp.txt)) 기반의 zxing-wasm([MIT](app/zxing/LICENSE-zxing-wasm.txt))입니다.
 - 카탈로그 데이터: [Open Food Facts](https://world.openfoodfacts.org), Open Beauty Facts, Open Products Facts. [사진마다 출처](docs/fotos-tiendas.tsv)를 기록해 두어 언제든 내릴 수 있습니다.
-- 영상 음악: [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)의 “No Frills Cumbia”. 길이를 줄이고 효과음을 섞었습니다.
+- 영상 음악: [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)의 “No Frills Cumbia”. 길이를 줄이고 음성 및 효과음과 섞었습니다. 내레이션은 ElevenLabs로 만들었습니다.
 
 ## 스타 기록
 

@@ -22,7 +22,7 @@
 </div>
 
 <p align="center">
-  <img src=".github/banner-en.png" alt="Hoysí" width="100%">
+  <img src=".github/banner-en.webp" alt="Hoysí" width="100%">
 </p>
 
 ## Почему Hoysí
@@ -80,7 +80,7 @@
 
 https://github.com/user-attachments/assets/99f608a5-e7f5-4a3b-8430-c17192a2a147
 
-<sub>26 с, без закадрового голоса. Видео начинается без звука: включите его. Есть и на [сайте](https://eyver.top/hoysi/#film).</sub>
+<sub>26 с, на английском. Видео начинается без звука: включите его. Есть и на [сайте](https://eyver.top/hoysi/#film).</sub>
 
 ## Скриншоты
 
@@ -195,7 +195,7 @@ node scripts/capturas.mjs    # draws every image on this page again
 - [Dela Gothic One](app/fuentes/OFL-DelaGothicOne.txt) и [Atkinson Hyperlegible Next](app/fuentes/OFL-Atkinson.txt) — открытые шрифты (SIL OFL).
 - Штрихкоды читает zxing-wasm ([MIT](app/zxing/LICENSE-zxing-wasm.txt)) на основе zxing-cpp ([Apache 2.0](app/zxing/LICENSE-zxing-cpp.txt)).
 - Данные каталога: [Open Food Facts](https://world.openfoodfacts.org), Open Beauty Facts и Open Products Facts. [Источник каждой фотографии](docs/fotos-tiendas.tsv) записан, поэтому любую можно убрать.
-- Музыка фильма: «No Frills Cumbia», [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), сокращена и смешана со звуковыми эффектами.
+- Музыка фильма: «No Frills Cumbia», [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), сокращена и сведена с голосом и эффектами. Закадровый голос создан в ElevenLabs.
 
 ## История звёзд
 

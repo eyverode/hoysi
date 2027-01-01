@@ -22,7 +22,7 @@
 </div>
 
 <p align="center">
-  <img src=".github/banner-en.png" alt="Hoysí" width="100%">
+  <img src=".github/banner-en.webp" alt="Hoysí" width="100%">
 </p>
 
 ## Hoysí を選ぶ理由
@@ -80,7 +80,7 @@
 
 https://github.com/user-attachments/assets/99f608a5-e7f5-4a3b-8430-c17192a2a147
 
-<sub>26秒、ナレーションなし。最初は消音なので、音を出してご覧ください。[ウェブサイト](https://eyver.top/hoysi/#film)でも見られます。</sub>
+<sub>26秒、英語音声。最初は消音なので、音を出してご覧ください。[ウェブサイト](https://eyver.top/hoysi/#film)でも見られます。</sub>
 
 ## スクリーンショット
 
@@ -195,7 +195,7 @@ node scripts/capturas.mjs    # draws every image on this page again
 - [Dela Gothic One](app/fuentes/OFL-DelaGothicOne.txt) と [Atkinson Hyperlegible Next](app/fuentes/OFL-Atkinson.txt) はオープンフォント（SIL OFL）です。
 - バーコードの読み取りは zxing-wasm（[MIT](app/zxing/LICENSE-zxing-wasm.txt)）と、その基の zxing-cpp（[Apache 2.0](app/zxing/LICENSE-zxing-cpp.txt)）です。
 - カタログのデータ：[Open Food Facts](https://world.openfoodfacts.org)、Open Beauty Facts、Open Products Facts。[写真ごとの出典](docs/fotos-tiendas.tsv)を記録しており、どれでも取り下げられます。
-- 映像の音楽：[Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) の “No Frills Cumbia”。短く編集し、効果音を加えています。
+- 映像の音楽：[Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) の “No Frills Cumbia”。短く編集し、声と効果音を重ねました。ナレーションは ElevenLabs で作成しました。
 
 ## スター履歴
 
